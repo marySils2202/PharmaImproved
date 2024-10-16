@@ -34,6 +34,7 @@ function guardarCliente() {
     if (!ValidarCampos()) return;
 
     if (idCliente) {
+        fetch('https://localhost:7266/api/Clientes/Editar', {
         fetch('https://localhost:5121/api/Clientes/Editar', {
             method: 'PUT',
             headers: {
@@ -53,7 +54,9 @@ function guardarCliente() {
             })
             .catch(error => console.error('Error:', error));
     } else {
+
         fetch('https://localhost:5121/api/Clientes/Guardar', {
+
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -65,6 +68,7 @@ function guardarCliente() {
                 if (data.mensaje === "Guardado") {
                     alert("Cliente guardado correctamente");
                     cargarClientes(); 
+
                     limpiarCampos();
                 } else {
                     console.error(data.mensaje);
@@ -74,44 +78,96 @@ function guardarCliente() {
     }
 }
 
-function eliminarCliente() {
-    // Verificar si hay un cliente seleccionado
-    const idCliente = clienteSeleccionado ? clienteSeleccionado.idCliente : null;
+//function eliminarCliente() {
+//    // Verificar si hay un cliente seleccionado
+//    const idCliente = clienteSeleccionado ? clienteSeleccionado.idCliente : null;
+
+//    if (!idCliente) {
+//        alert("Por favor, seleccione un cliente para eliminar.");
+//        return;
+//    }
+
+//    // Confirmar la acción de eliminar
+//    if (!confirm("¿Está seguro de que desea eliminar este cliente?")) {
+//        return;
+//    }
+
+//    // Realizar la solicitud para eliminar el cliente
+//    fetch('https://localhost:5121/api/Clientes/Eliminar/${idCliente}', {
+
+//        method: 'DELETE',
+//        headers: {
+//        'Content-Type': 'application/json',
+//    })
+    
+//        .then(response => response.json())
+//    .then(data => {
+//        if (data.mensaje === "Eliminado") {
+//            alert("Cliente eliminado correctamente.");
+//            cargarClientes();
+//            limpiarCampos();
+//            clienteSeleccionado = null;
+//        } else {
+//            console.error(data.mensaje);
+//        }
+//    })
+//    .catch(error => console.error('Error en la petición:', error));
+//}
+
+
+// Función para cargar la lista de clientes desde la API
+//function cargarClientes() {
+//    fetch('https://localhost:5121/api/Clientes/Lista')
+//        .then(response => response.json())
+//        .then(data => {
+//            if (data.mensaje === "OK") {
+//                const clientes = data.response;
+//                const tabla = document.getElementById('tablaClientes').getElementsByTagName('tbody')[0];
+
+//                tabla.innerHTML = '';
 
     if (!idCliente) {
         alert("Por favor, seleccione un cliente para eliminar.");
         return;
     }
 
-    // Confirmar la acción de eliminar
-    if (!confirm("¿Está seguro de que desea eliminar este cliente?")) {
-        return;
-    }
+//function eliminarCliente() {
+//    // Verificar si hay un cliente seleccionado
+//    const idCliente = clienteSeleccionado ? clienteSeleccionado.idCliente : null;
 
-    // Realizar la solicitud para eliminar el cliente
-    fetch('https://localhost:5121/api/Clientes/Eliminar/${idCliente}'), {
+//    if (!idCliente) {
+//        alert("Por favor, seleccione un cliente para eliminar.");
+//        return;
+//    }
 
-        method: 'DELETE',
-        headers: {
-        'Content-Type': 'application/json',
-    }
-    })
-        .then(response => response.json())
-    .then(data => {
-        if (data.mensaje === "Eliminado") {
-            alert("Cliente eliminado correctamente.");
-            cargarClientes();
-            limpiarCampos();
-            clienteSeleccionado = null;
-        } else {
-            console.error(data.mensaje);
-        }
-    })
-    .catch(error => console.error('Error en la petición:', error));
-}
+//    // Confirmar la acción de eliminar
+//    if (!confirm("¿Está seguro de que desea eliminar este cliente?")) {
+//        return;
+//    }
+
+//    // Realizar la solicitud para eliminar el cliente
+////  fetch(`https://localhost:5121/api/Clientes/Eliminar/${idCliente}`, {
+////    method: 'DELETE',
+////    headers: {
+////        'Content-Type': 'application/json',
+////    }
+////})
+////    .then(response => response.json())
+////    .then(data => {
+////        if (data.mensaje === "Eliminado") {
+////            alert("Cliente eliminado correctamente.");
+////            cargarClientes();
+////            limpiarCampos();
+////            clienteSeleccionado = null;
+////        } else {
+////            console.error(data.mensaje);
+////        }
+////    })
+////    .catch(error => console.error('Error en la petición:', error));
+////}
 
 
-// Función para cargar la lista de clientes desde la API
+
 function cargarClientes() {
     fetch('https://localhost:5121/api/Clientes/Lista')
         .then(response => response.json())
