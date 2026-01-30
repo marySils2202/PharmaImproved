@@ -1,18 +1,33 @@
+using PharmaSysAPI.Servicios;
+using System.Text.Json;
+
 var builder = WebApplication.CreateBuilder(args);
 var misReglasCors = "ReglasCors";
-builder.Services.AddCors(option=> option.AddPolicy(name: misReglasCors,
+builder.Services.AddSingleton<ServiDB>();
+builder.Services.AddCors(option => option.AddPolicy(name: misReglasCors,
     builder =>
     {
         builder.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
     }
     ));
+builder.Services.AddCors(option => option.AddPolicy(name: misReglasCors,
+    builder =>
+    {
+        builder.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
+    }
+));
 
-// Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.WriteIndented = true;
+    });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -23,8 +38,16 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+
 app.UseAuthorization();
+
+
+app.MapGet("/", context =>
+{
+    context.Response.Redirect("/login.html"); 
+    return Task.CompletedTask;
+});
 
 app.MapRazorPages();
 
-app.Run(); 
+app.Run();

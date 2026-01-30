@@ -12,5 +12,6 @@
     public string tipoPago {  get; set; }
     public decimal iva { get; set; }
     public string estado { get; set; }
+    public int Plazo { get; set; }
     }
 }

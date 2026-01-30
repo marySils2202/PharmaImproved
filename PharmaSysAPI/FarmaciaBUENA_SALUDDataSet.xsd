@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="FarmaciaBUENA_SALUDDataSet" targetNamespace="http://tempuri.org/FarmaciaBUENA_SALUDDataSet.xsd" xmlns:mstns="http://tempuri.org/FarmaciaBUENA_SALUDDataSet.xsd" xmlns="http://tempuri.org/FarmaciaBUENA_SALUDDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=LENOVO\DEVELOPERSERVER;Initial Catalog=FarmaciaBUENA_SALUD;Integrated Security=True" IsAppSettingsProperty="false" Modifier="Assembly" Name="lenovo\developerserver.FarmaciaBUENA_SALUD.dbo" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vComprasPendientesTableAdapter" GeneratorDataComponentClassName="vComprasPendientesTableAdapter" Name="vComprasPendientes" UserDataComponentName="vComprasPendientesTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="lenovo\developerserver.FarmaciaBUENA_SALUD.dbo" DbObjectName="FarmaciaBUENA_SALUD.dbo.vComprasPendientes" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT IdCompra, FechaCompra, NombreProveedor, NombreProducto, TotalCompra FROM dbo.vComprasPendientes</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="IdCompra" DataSetColumn="IdCompra" />
+              <Mapping SourceColumn="FechaCompra" DataSetColumn="FechaCompra" />
+              <Mapping SourceColumn="NombreProveedor" DataSetColumn="NombreProveedor" />
+              <Mapping SourceColumn="NombreProducto" DataSetColumn="NombreProducto" />
+              <Mapping SourceColumn="TotalCompra" DataSetColumn="TotalCompra" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="FarmaciaBUENA_SALUDDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="FarmaciaBUENA_SALUDDataSet" msprop:Generator_DataSetName="FarmaciaBUENA_SALUDDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vComprasPendientes" msprop:Generator_RowEvHandlerName="vComprasPendientesRowChangeEventHandler" msprop:Generator_RowDeletedName="vComprasPendientesRowDeleted" msprop:Generator_RowDeletingName="vComprasPendientesRowDeleting" msprop:Generator_RowEvArgName="vComprasPendientesRowChangeEvent" msprop:Generator_TablePropName="vComprasPendientes" msprop:Generator_RowChangedName="vComprasPendientesRowChanged" msprop:Generator_RowChangingName="vComprasPendientesRowChanging" msprop:Generator_TableClassName="vComprasPendientesDataTable" msprop:Generator_RowClassName="vComprasPendientesRow" msprop:Generator_TableVarName="tablevComprasPendientes" msprop:Generator_UserTableName="vComprasPendientes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="IdCompra" msprop:Generator_ColumnPropNameInRow="IdCompra" msprop:Generator_ColumnPropNameInTable="IdCompraColumn" msprop:Generator_ColumnVarNameInTable="columnIdCompra" msprop:Generator_UserColumnName="IdCompra" type="xs:int" />
+              <xs:element name="FechaCompra" msprop:Generator_ColumnPropNameInRow="FechaCompra" msprop:Generator_ColumnPropNameInTable="FechaCompraColumn" msprop:Generator_ColumnVarNameInTable="columnFechaCompra" msprop:Generator_UserColumnName="FechaCompra" type="xs:dateTime" />
+              <xs:element name="NombreProveedor" msprop:Generator_ColumnPropNameInRow="NombreProveedor" msprop:Generator_ColumnPropNameInTable="NombreProveedorColumn" msprop:Generator_ColumnVarNameInTable="columnNombreProveedor" msprop:Generator_UserColumnName="NombreProveedor">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NombreProducto" msprop:Generator_ColumnPropNameInRow="NombreProducto" msprop:Generator_ColumnPropNameInTable="NombreProductoColumn" msprop:Generator_ColumnVarNameInTable="columnNombreProducto" msprop:Generator_UserColumnName="NombreProducto">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="150" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TotalCompra" msprop:Generator_ColumnPropNameInRow="TotalCompra" msprop:Generator_ColumnPropNameInTable="TotalCompraColumn" msprop:Generator_ColumnVarNameInTable="columnTotalCompra" msprop:Generator_UserColumnName="TotalCompra" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vComprasPendientes" />
+      <xs:field xpath="mstns:IdCompra" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

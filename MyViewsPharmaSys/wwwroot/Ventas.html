@@ -5,156 +5,316 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Módulo de Ventas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/90748f9190.js" crossorigin="anonymous"></script> <!-- enlace para los iconos -->
+    <script src="https://kit.fontawesome.com/90748f9190.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="css/VentasStyles.css">
+    <link rel="stylesheet" href="css/sideBar.css">
+ <style>
+  
+     .button-container {
+         display: flex;
+     }
+
+     .btn {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         padding: 0;
+         width: 30px;
+         height: 30px;
+         border-radius: 50%;
+     }
+
+         .btn i {
+             margin: 0;
+             font-size: 16px;
+         }
+     #Modal {
+         margin-left: -8px;
+     }
+
+     .btn-warning {
+         background-color: #ffc107;
+         color: white;
+         border: none;
+     }
+
+     .btn-danger {
+         background-color: #dc3545;
+         color: white;
+         border: none;
+     }
+     #btnAgregar {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         background-color: #003366;
+         color: white;
+         border: none;
+         border-radius: 5px;
+         padding: 8px 12px;
+         font-size: 14px;
+         cursor: pointer;
+         transition: background-color 0.3s ease;
+     }
+
+         #btnAgregar i {
+             margin-right: 8px;
+         }
+
+         #btnAgregar:hover {
+             background-color: #002244;
+         }
+
+     .col-md-4 {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+     }
+     #btnAyuda {
+         position: fixed;
+         bottom: 20px;
+         right: 20px; 
+         background-color: #003366; 
+         color: white;
+         border: none;
+         width: 50px;
+         height: 50px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 24px; 
+         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+         cursor: pointer;
+         transition: background-color 0.3s ease;
+     }
+
+         #btnAyuda:hover {
+             background-color: #002244; 
+         }
+
+     
+     
+ </style>
 </head>
-<body>
+<body class="page-transition">
+    <div id="menu-container"></div>
 
     <div class="container mt-1">
-        <h3 class="text-center mb-4">Bienvenido al módulo de Ventas</h3>
+        <nav class="navbar nav">
+            <div class="container-fluid">
+                <h2>Bienvenido al Módulo de Ventas</h2>
+            </div>
+        </nav>
+        <div id="datosForm">
+            <div class="row mb-3">
+                <div class="col-md-6 col-sm-12">
+                    <div class="custom-card first-div">
+                        <div class="datos text-center">
+                            <h5 class="heading">Datos Iniciales</h5>
+                        </div>
+                        <div class="custom-card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="numeroVenta" class="form-label">Nº Venta</label>
+                                    <input type="text" id="numeroVenta" class="form-control" placeholder="N° Venta">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fecha" class="form-label">Fecha</label>
+                                    <input type="date" id="fecha" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="ncliente" class="form-label">ID Cliente</label>
+                                    <select id="ncliente" class="form-control">
+                                        <option>Seleccione un Cliente</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="text" id="telefono" class="form-control" placeholder="Teléfono">
+                                </div>
 
-        <div class="row mb-3">
-            <div class="col-md-6 col-sm-12">
-                <div class="custom-card first-div">
-                    <div class="datos text-center">
-                        <h5 class="heading">Datos Iniciales</h5>
-                    </div>
-                    <div class="custom-card-body">
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label for="numeroVenta" class="form-label">Nº Venta</label>
-                                <input type="text" id="numeroVenta" class="form-control" placeholder="N° Venta">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="fecha" class="form-label">Fecha</label>
-                                <input type="date" id="fecha" class="form-control">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="ncliente" class="form-label">ID Cliente</label>
-                                <input type="text" id="ncliente" class="form-control">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="telefono" class="form-label">Teléfono</label>
-                                <input type="text" id="telefono" class="form-control" placeholder="Teléfono">
-                            </div>
+                                <div class="col-md-6">
+                                    <label for="nvendedor" class="form-label">Nº Vendedor</label>
+                                    <input type="text" id="nvendedor" class="form-control">
+                                </div>
 
-                            <div class="col-md-6">
-                                <label for="nvendedor" class="form-label">Nº Vendedor</label>
-                                <input type="text" id="nvendedor" class="form-control">
                             </div>
-
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-md-6">
-                <div class="custom-card">
-                    <div class="datos text-center">
-                        <h5 class="heading">Datos Del Producto</h5>
-                    </div>
-                    <div class="custom-card-body">
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label for="producto" class="form-label">Buscar Producto</label>
-                                <div class="input-group">
-                                    <input type="text" class="form-control" id="inputProducto" placeholder="Buscar Producto">
-                                    <button class="btn-primary">
-                                        <i class="fas fa-search"></i>
+                <div class="col-md-6">
+                    <div class="custom-card">
+                        <div class="datos text-center">
+                            <h5 class="heading">Datos Del Producto</h5>
+                        </div>
+                        <div class="custom-card-body" id="datosProducto">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="producto" class="form-label">Buscar Producto</label>
+
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="producto" placeholder="Buscar Producto">
+                                        <button class="btn-primary" id="btnbuscarproducto">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="precio" class="form-label">Precio</label>
+                                    <input type="text" id="precio" class="form-control" placeholder="C$0.00">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="cantidad" class="form-label">Cantidad</label>
+                                    <input type="text" id="cantidad" class="form-control" placeholder="Cantidad">
+                                </div>
+                                <div class="col-md-8">
+                                    <label for="descripcion" class="form-label">Descripción</label>
+                                    <input type="text" id="descripcion" class="form-control" placeholder="Descripción del producto">
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="custom-button" id="btnAgregar">
+                                        <i class="fas fa-plus"></i> Agregar
                                     </button>
                                 </div>
-                            </div>
-                            <div class="col-md-3">
-                                <label for="precio" class="form-label">Precio</label>
-                                <input type="text" id="precio" class="form-control" placeholder="C$0.00">
-                            </div>
-                            <div class="col-md-3">
-                                <label for="cantidad" class="form-label">Cantidad</label>
-                                <input type="text" id="cantidad" class="form-control" placeholder="Cantidad">
-                            </div>
-                            <div class="col-md-8">
-                                <label for="descripcion" class="form-label">Descripción</label>
-                                <input type="text" id="descripcion" class="form-control" placeholder="Descripción del producto">
-                            </div>
-                            <div class="col-md-4">
-                                <button class="custom-button btn">Agregar</button>
-                            </div>
-                        </div>
 
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="row mb-4">
-            <div class="col-md-9">
-                <div class="custom-card">
-                    <div class="datos text-center">
-                        <h5 class="heading">Detalle de Venta</h5>
+            <div class="row mb-4">
+                <div class="col-md-9">
+                    <div class="custom-card">
+                        <div class="datos text-center">
+                            <h5 class="heading">Detalle de Venta</h5>
+                        </div>
+                        <table class="table table-bordered" id="tablaProductos">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Producto</th>
+                                    <th scope="col">Cantidad</th>
+                                    <th scope="col">Precio</th>
+                                    <th scope="col">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaProd">
+                            </tbody>
+                        </table>
                     </div>
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th scope="col">Producto</th>
-                                <th scope="col">Cantidad</th>
-                                <th scope="col">Precio</th>
-                                <th scope="col">Subtotal</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Aquí se agregarán los productos dinámicamente -->
-                        </tbody>
-                    </table>
                 </div>
-            </div>
 
-            <div class="col-md-3">
-                <div class="custom-card">
-                    <div class="datos text-center">
-                        <h5 class="heading">Total Venta</h5>
-                    </div>
-                    <div class="custom-card-body">
-                        <div class="form-group">
-                            <label for="subtotal">Subtotal</label>
-                            <input type="text" id="subtotal" class="form-control" value="0.00">
+                <div class="col-md-3">
+                    <div class="custom-card">
+                        <div class="datos text-center">
+                            <h5 class="heading">Total Venta</h5>
                         </div>
-                        <div class="form-group">
-                            <label for="iva">IVA</label>
-                            <input type="text" id="iva" class="form-control" value="0.00">
-                        </div>
-                        <div class="form-group">
-                            <label for="total">Total</label>
-                            <input type="text" id="total" class="form-control" value="0.00">
-                        </div>
+                        <div class="custom-card-body">
+                            <div class="form-group">
+                                <label for="subtotal">Subtotal</label>
+                                <input type="text" id="subtotal" class="form-control" value="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label for="iva">IVA</label>
+                                <input type="text" id="ivaVenta" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="total">Total</label>
+                                <input type="text" id="totalVenta" class="form-control">
+                            </div>
 
-                        <div class="form-group">
-                            <label for="tipoPago">Tipo Pago</label>
-                            <select id="tipoPago">
-                                <option value="Efectivo">Efectivo</option>
-                                <option value="Tarjeta">Tarjeta</option>
-                            </select>
+                            <div class="form-group">
+                                <label for="tipoPago">Tipo Pago</label>
+                                <select id="tipoPago">
+                                    <option value="Efectivo">Efectivo</option>
+                                    <option value="Tarjeta">Tarjeta</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
 
         <div class="d-flex justify-content-between botones">
+
             <div>
-                <button class="custom-button" id="btnEditar">Editar</button>
-                <button class="custom-button" id="btnEliminar">Eliminar</button>
-            </div>
-            <div>
-                <button class="custom-button" id="btnGuardar">Guardar</button>
-                <button class="custom-button" id="btnCancelar">Cancelar</button>
+                <button class="custom-button" id="btnGuardar" title="Guardar">
+                    <i class="fas fa-save"></i>
+                </button>
+                <button class="custom-button" id="btnCancelar" title="Cancelar">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
         </div>
 
 
     </div>
 
+
+    <div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalFormularioLabel">Buscar Producto</h5>
+
+                </div>
+                <div class="modal-body">
+                    <div class="container" id="Modal">
+                        <div class="row">
+                            <div class="col-md-12">
+
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="inputProducto" placeholder="Buscar Producto">
+                                    <button class="btn-primary" id="btnbuscarproducto">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+
+                                <table class="table table-striped" id="tablaProductosModal">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">ID</th>
+                                            <th scope="col">Nombre</th>
+                                            <th scope="col">Cantidad</th>
+                                            <th scope="col">Precio</th>
+                                            <th scope="col">Descripción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="data">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn" id="btnAyuda" data-bs-toggle="modal" data-bs-target="#modalAyuda">
+        <i class="fas fa-question-circle"></i>
+    </button>
+
+   
+    <script>
+        document.getElementById('btnbuscarproducto').addEventListener('click', function () {
+            var modal = new bootstrap.Modal(document.getElementById('modalFormulario'));
+            modal.show();
+        });
+        
+    </script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/Ventas.js"></script>
+
+    <script src="js/Menu.js"></script>
 </body>
 </html>

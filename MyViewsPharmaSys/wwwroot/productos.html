@@ -1,14 +1,19 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <!-- bootstrap -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="https://kit.fontawesome.com/90748f9190.js" crossorigin="anonymous"></script> <!-- enlace para los iconos -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="css/ProductosStyles.css">
+    <link rel="stylesheet" href="css/sideBar.css">
+  
     <title>Productos</title>
 </head>
-<body>
+<body id="formularioProducto" class="page-transition">
+    <div id="menu-container"></div>
     <div class="container-fluid bg">
         <nav class="navbar nav">
             <div class="container-fluid">
@@ -16,118 +21,134 @@
             </div>
         </nav>
 
-        <div class="container-fluid cont">
+        <div id="buttons" class="container-fluid cont">
             <div class="row">
-                <div class="col-md-8 order-2 order-md-1 tabla">
+                <div class="cont-botones">
+                    <div class="botones d-flex justify-content-between mt-3 mt-md-0">
+                        <button class="btn mx-1" id="btnAbrirModal">
+                            <i class="fas fa-circle-plus" id="btnnuevo"></i> Nuevo
+                        </button>
+                        <button class="btn mx-1" id="btneditar">
+                            <i class="fas fa-pen-to-square"></i> Editar
+                        </button>
+                        <button class="btn mx-1" id="btneliminar">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6 order-2 order-md-1 tabla">
                     <section class="busqueda">
-                        <!-- <label for="busqueda">Buscar por Nombre:</label> -->
                         <section class="busqueda d-flex flex-column flex-md-row align-items-center justify-content-between">
                             <div class="input-group mb-3 w-100 search-container">
-                                <input type="text" class="form-control" id="txtbusqueda" placeholder="Buscar por Nombre">
+                                <input type="text" class="form-control" id="txtbusqueda" onkeyup="buscarProducto()" placeholder="Buscar por Nombre">
                                 <button class="btn btn-primary">
                                     <i class="fas fa-search" id="btnbusqueda"></i>
-                                </button>
-                            </div>
-
-                            <div class="botones d-flex justify-content-between mt-3 mt-md-0">
-                                <button class="btn mx-1">
-                                    <i class="fas fa-circle-plus" id="btnnuevo"></i> Nuevo
-                                </button>
-                                <button class="btn mx-1">
-                                    <i class="fas fa-pen-to-square" id="btneditar"></i> Editar
-                                </button>
-                                <button class="btn mx-1">
-                                    <i class="fas fa-trash" id="btneliminar"></i> Eliminar
                                 </button>
                             </div>
                         </section>
                     </section>
 
-                    <table class="table table-striped">
+                </div>
+                <div class="col-md-12 order-2 order-md-1 tabla">
+                    <table class="table table-striped table-hover" id="tablaProductos">
                         <thead>
                             <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">First</th>
-                                <th scope="col">Last</th>
-                                <th scope="col">Handle</th>
+                                <th scope="col">ID</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Stock</th>
+                                <th scope="col">Id Categoría</th>
+                                <th scope="col">Id Marca</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Descripción</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">1</th>
-                                <td>Mark</td>
-                                <td>Otto</td>
-                                <td>@mdo</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">2</th>
-                                <td>Jacob</td>
-                                <td>Thornton</td>
-                                <td>@fat</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">3</th>
-                                <td colspan="2">Larry the Bird</td>
-                                <td>@twitter</td>
-                            </tr>
+                        <tbody id="tbodyProductos">
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <div class="col-md-4 columna order-1 order-md-2">
-                    <div class="container-fluid text-center datos">Datos del Producto</div>
 
-                    <div class="form-group d-flex align-items-center">
-                        <label for="inputnombre" class="form-label mr-2">Nombre</label>
-                        <input type="text" class="form-control flex-grow-1" id="inputnombre">
-                    </div>
+    <div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content custom-modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalFormularioLabel">Nuevo Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btnx"></button>
+                </div>
+                <div class="modal-body">
 
-                    <div class="form-group d-flex align-items-center">
-                        <label for="inputstock" class="form-label mr-2">stock</label>
-                        <input type="text" class="form-control flex-grow-1" id="inputstock">
-                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-11">
+                            <form class="custom-form">
+                                <div class="row">
+                                    <input type="hidden" id="id" />
 
-                    <div class="form-group d-flex align-items-center">
-                        <label for="inputprecio" class="form-label mr-2">Precio</label>
-                        <input type="text" class="form-control flex-grow-1" id="inputprecio">
-                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="nombre" class="form-label">Nombre</label>
+                                        <input type="text" class="form-control" id="nombre">
+                                    </div>
 
-                    <div class="form-group d-flex align-items-center">
-                        <label for="inputdescripcion" class="form-label mr-2">Descripción</label>
-                        <input type="text" class="form-control flex-grow-1" id="inputdescripcion">
-                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="stock" class="form-label">Stock</label>
+                                        <input type="email" class="form-control" id="stock">
+                                    </div>
+                                </div>
 
-                    <div class="form-group caja d-flex align-items-center">
-                        <label for="inputcategoria" class="form-label mr-2">Categoría</label>
-                        <div class="input-group w-100">
-                            <input type="text" class="form-control" id="inputcategoria">
-                            <button class="btn btn-primary">
-                                <i class="fas fa-circle-plus"></i>
-                            </button>
+                                <div class="row">
+
+                                    <div class="col-md-4 mb-3">
+                                        <label for="precio" class="form-label">Precio</label>
+                                        <input type="text" class="form-control" id="precio">
+                                    </div>
+
+                                    <div class="col-md-8 mb-3">
+                                        <label for="descripcion" class="form-label">Descripción</label>
+                                        <input type="text" class="form-control" id="descripcion">
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="categoria" class="form-label">Id Categoría</label>
+                                        <select id="categoria" class="form-control">
+                                            <option>Seleccione una Categoría</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="marca" class="form-label">Id Marca</label>
+                                        <select id="marca" class="form-control">
+                                            <option>Seleccione una Marca</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </form>
                         </div>
                     </div>
 
-                    <div class="form-group caja d-flex align-items-center">
-                        <label for="inputmarca" class="form-label mr-2">Marca</label>
-                        <div class="input-group w-100">
-                            <input type="text" class="form-control" id="inputmarca">
-                            <button class="btn btn-primary">
-                                <i class="fas fa-circle-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <button class="btn d-flex justify-content-center position-relative" id="btnGuardar">
-                            Guardar
-                            <i class="fas fa-circle-check position-absolute start-0 ms-2"></i>
-                        </button>
-                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="btnGuardar">Guardar</button>
                 </div>
             </div>
         </div>
-        <script src="js/Productos.js"></script>
     </div>
 
+    <script src="js/Productos.js"></script>
+    <script>
+        document.getElementById('btnAbrirModal').addEventListener('click', function () {
+            var modal = new bootstrap.Modal(document.getElementById('modalFormulario'));
+            modal.show();
+        });
+
+    </script>
+    <script src="js/Menu.js"></script>
+    <script src="js/sessionWarning.js"></script>
 </body>
 </html>

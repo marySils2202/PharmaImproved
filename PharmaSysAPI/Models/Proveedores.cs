@@ -9,7 +9,7 @@ namespace PharmaSysAPI.Models
         public string DireccionProveedor { get; set; }
         public string RUC { get; set; }
         public int TelefonoProveedor { get; set;}
-        public string Email {  get; set; }
+        public string EmailProveedor {  get; set; }
 
     }
 }

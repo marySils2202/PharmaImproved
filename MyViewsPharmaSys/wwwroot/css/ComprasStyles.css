@@ -24,6 +24,7 @@ body {
     padding: 0;
 }
 
+
 .datos {
     background-color: #003366;
     color: white;
@@ -111,24 +112,58 @@ body {
 
 .container {
     overflow: visible;
+    margin-left: 230px;
 }
 
-h3 {
-    margin: 0;
+.datosForm {
+    margin-left: -100px;
 }
 
 @media (max-width: 768px) {
-    h3 {
-        font-size: 20px;
-        margin-top: 700px;
-        margin-bottom: 10px;
-    }
+
 
     .row {
         flex-direction: column;
     }
 
     .first-div {
+        margin-bottom: 15px;
+    }
+}
+
+.nav {
+    background-color: #6096BA !important;
+    color: white;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    padding: 10px 0;
+    margin-left: -230px;
+    transition: margin-left 0.3s ease;
+}
+
+
+.table td, .table th {
+    vertical-align: middle;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+
+@media (max-width: 768px) {
+    .table-responsive {
         margin-bottom: 15px;
     }
 }

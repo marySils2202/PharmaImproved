@@ -7,13 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Remove="wwwroot\Clientes.html" />
-    <Content Remove="wwwroot\Compras.html" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="wwwroot\Clientes.html" />
-    <None Include="wwwroot\Compras.html" />
+    <None Include="wwwroot\Proveedores.html" />
   </ItemGroup>
 
   <ItemGroup>

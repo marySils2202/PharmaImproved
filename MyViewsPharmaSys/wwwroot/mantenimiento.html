@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mantenimiento de Base de Datos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/sideBar.css" rel="stylesheet">
+  
+    <script src="https://kit.fontawesome.com/90748f9190.js" crossorigin="anonymous"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+           
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #f8f9fa;
+            overflow: hidden;
+        }
+
+        #menu-container {
+            transition: width 0.5s ease;
+            width: 82px;
+            transition: all .5s;
+        }
+        #sidebar.open-sidebar {
+            width: 280px;
+            transition: width 0.5s ease;
+        }
+        #sidebar {
+            transition: width 0.5s ease-in-out;
+            width: 82px;
+        }
+
+        .interface {
+            transition: margin-left 0.5s ease-in-out;
+            width: 100%;
+        }
+            .interface.expanded {
+                margin-left: 280px; 
+            }
+
+        #mantenimiento {
+            margin-left: auto; 
+            background-color: #007EA7;
+            color: white;
+            margin-bottom: 80px;
+            width: 100%;  
+        }
+     
+        .card {
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn-custom {
+            background-color: cadetblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            margin: 0 10px;
+        }
+
+        #backup, #restore {
+            font-size: 50px;
+            margin-bottom: 50px;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .title-section {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+       
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div id="menu-container"></div>
+    <div class="interface">
+
+        <nav id="mantenimiento" class="navbar nav">
+            <div class="container-fluid">
+                <h2>Mantenimiento</h2>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="card shadow">
+                <div class="title-section">RESPALDO DE BASE DE DATOS</div>
+                <div class="row align-items-center">
+                    <div class="col-2 text-center">
+                        <i id="backup" class="fas fa-database"></i>
+                    </div>
+                    <div class="col-10">
+                        <div class="d-flex justify-content-center mt-3">
+                            <button class="btn btn-custom" id="backupBtn">REALIZAR BACKUP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="title-section">RESTAURAR BASE DE DATOS</div>
+                <div class="row align-items-center">
+                    <div class="col-2 text-center">
+                        <i id="restore" class="fas fa-arrow-rotate-left"></i>
+                    </div>
+                    <div class="col-10">
+                        <div class="d-flex justify-content-center mt-3">
+                            <button class="btn btn-custom" id="restoreBtn">RESTORE DESDE RESPALDO MÁS RECIENTE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+   
+    <script src="js/Menu.js"></script>
+    <script src="js/sideBar.js"
+           ></script>
+
+</body>
+</html>

@@ -8,18 +8,73 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Reportes\ReporteCompaxId.rdlc" />
+    <None Remove="Reportes\ReporteComprasxFecha.rdlc" />
+    <None Remove="Reportes\ReporteCreditosPendientes.rdlc" />
+    <None Remove="Reportes\ReporteVentasxFecha.rdlc" />
+    <None Remove="Reportes\ReporteVentaxId.rdlc" />
+    <None Remove="Reportes\rpCreditoxId.rdlc" />
+    <None Remove="Reportes\RpEmpleados.rdlc" />
+    <None Remove="Reportes\RpListaCompras.rdlc" />
+    <None Remove="Reportes\RpListaComprasPendientes.rdlc" />
+    <None Remove="Reportes\RpListaVentas.rdlc" />
+    <None Remove="Reportes\RpProductos.rdlc" />
+    <None Remove="Reportes\RpProveedores.rdlc" />
+    <None Remove="Reportes\RpStockBajo.rdlc" />
+    <None Remove="Reportes\RpVentasxCliente.rdlc" />
+    <None Remove="Reportes\RpVentaxId.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Reportes\ReporteCompaxId.rdlc" />
+    <EmbeddedResource Include="Reportes\ReporteComprasxFecha.rdlc" />
+    <EmbeddedResource Include="Reportes\ReporteCreditosPendientes.rdlc" />
+    <EmbeddedResource Include="Reportes\ReporteVentasxFecha.rdlc" />
+    <EmbeddedResource Include="Reportes\ReporteVentaxId.rdlc" />
+    <EmbeddedResource Include="Reportes\rpCreditoxId.rdlc" />
+    <EmbeddedResource Include="Reportes\RpEmpleados.rdlc" />
+    <EmbeddedResource Include="Reportes\RpListaComprasPendientes.rdlc" />
+    <EmbeddedResource Include="Reportes\RpListaCompras.rdlc" />
+    <EmbeddedResource Include="Reportes\RpListaVentas.rdlc" />
+    <EmbeddedResource Include="Reportes\RpProductos.rdlc" />
+    <EmbeddedResource Include="Reportes\RpProveedores.rdlc" />
+    <EmbeddedResource Include="Reportes\RpStockBajo.rdlc" />
+    <EmbeddedResource Include="Reportes\RpVentasxCliente.rdlc" />
+    <EmbeddedResource Include="Reportes\RpVentaxId.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="AspNetCore.Reporting" Version="2.1.0" />
+    <PackageReference Include="Azure.Core" Version="1.44.1" />
+    <PackageReference Include="Dapper" Version="2.1.35" />
     <PackageReference Include="EntityFramework" Version="6.5.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
     <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
     <PackageReference Include="System.Security.Permissions" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="FarmaciaBUENA_SALUDDataSet.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FarmaciaBUENA_SALUDDataSet.xsd</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="FarmaciaBUENA_SALUDDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>FarmaciaBUENA_SALUDDataSet.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -7,7 +7,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PharmaSysAPI", "PharmaSysAP
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyViewsPharmaSys", "MyViewsPharmaSys\MyViewsPharmaSys.csproj", "{58D679D4-FD72-4740-98E6-38A5D464B210}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportes", "Reportes\Reportes.csproj", "{0C77EAE7-93CF-4534-BEF3-6A89CC554EF3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportes", "..\PharmaSysOFC_Reportes\PharmaSysOFC\Reportes\Reportes.csproj", "{A20FB33B-2699-437C-978E-E23ABF236A47}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2786A689-6DE1-48E7-B690-45F842B6C119} = {2786A689-6DE1-48E7-B690-45F842B6C119}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +26,10 @@ Global
 		{58D679D4-FD72-4740-98E6-38A5D464B210}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{58D679D4-FD72-4740-98E6-38A5D464B210}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{58D679D4-FD72-4740-98E6-38A5D464B210}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0C77EAE7-93CF-4534-BEF3-6A89CC554EF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0C77EAE7-93CF-4534-BEF3-6A89CC554EF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0C77EAE7-93CF-4534-BEF3-6A89CC554EF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0C77EAE7-93CF-4534-BEF3-6A89CC554EF3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A20FB33B-2699-437C-978E-E23ABF236A47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A20FB33B-2699-437C-978E-E23ABF236A47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A20FB33B-2699-437C-978E-E23ABF236A47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A20FB33B-2699-437C-978E-E23ABF236A47}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

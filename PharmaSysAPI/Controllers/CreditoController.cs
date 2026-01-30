@@ -6,10 +6,12 @@ using PharmaSysAPI.Models;
 using System.Collections.Generic;
 using System.Collections;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace PharmaSysAPI.Controllers
 {
+  
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
@@ -26,7 +28,7 @@ namespace PharmaSysAPI.Controllers
         [Route("Lista")]
         public IActionResult Lista()
         {
-            List<Credito> creditos = new List<Credito>();
+            List<Ventas> creditos = new List<Ventas>();
 
             try
             {
@@ -41,16 +43,19 @@ namespace PharmaSysAPI.Controllers
                         {
                             while (reader.Read())
                             {
-                                creditos.Add(new Credito()
+                                creditos.Add(new Ventas()
                                 {
-                                    IdCredito = reader.GetInt32("IdCrédito"),
-                                    Plazo = reader.GetInt32("Plazo"),
-                                    MontoTotal = reader.GetDecimal("MontoTotal"),
-                                    Estado = reader.GetString("Estado")
+                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    tipoFactura = reader.GetString("TipoFactura"),
+                                    fechaVenta = reader.GetDateTime("fechaVenta"),
+                                    idCliente = reader.GetInt32("idCliente"),
+                                    idEmpleado = reader.GetInt32("idEmpleado"),
+                                    totalVenta = reader.GetDecimal("totalVenta"),
+                                    tipoPago = reader.GetString("tipoPago"),
+                                    iva = reader.GetDecimal("iva"),
+                                    estado = reader.GetString("estado")
                                 });
                             }
-
-
 
                         }
                     }
@@ -69,8 +74,8 @@ namespace PharmaSysAPI.Controllers
 
         public IActionResult Obtener(int IdCredito)
         {
-            List<Credito> creditos = new List<Credito>();
-            Credito credito = new Credito();
+            List<Ventas> creditos = new List<Ventas>();
+            Ventas credito = new Ventas();
 
             try
             {
@@ -85,20 +90,24 @@ namespace PharmaSysAPI.Controllers
                         {
                             while (reader.Read())
                             {
-                                creditos.Add(new Credito()
+                                creditos.Add(new Ventas()
                                 {
-                                    IdCredito = reader.GetInt32("IdCrédito"),
-                                    Plazo = reader.GetInt32("Plazo"),
-                                    MontoTotal = reader.GetDecimal("MontoTotal"),
-                                    Estado = reader.GetString("Estado")
-
+                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    tipoFactura = reader.GetString("tipoFactura"),
+                                    fechaVenta = reader.GetDateTime("fechaVenta"),
+                                    idCliente = reader.GetInt32("idCliente"),
+                                    idEmpleado = reader.GetInt32("idEmpleado"),
+                                    totalVenta = reader.GetDecimal("totalVenta"),
+                                    tipoPago = reader.GetString("tipoPago"),
+                                    iva = reader.GetDecimal("iva"),
+                                    estado = reader.GetString("estado")
 
                                 });
                             }
                         }
                     }
                 }
-                credito = creditos.Where(item => item.IdCredito == IdCredito).FirstOrDefault();
+                credito = creditos.Where(item => item.IdVenta == IdCredito).FirstOrDefault();
                 return Ok(new { mensaje = "OK", response = credito });
             }
 
@@ -108,36 +117,8 @@ namespace PharmaSysAPI.Controllers
             }
         }
 
-        [HttpPost]
-        [Route("Guardar")]
-
-        public IActionResult Guardar([FromBody] Credito objeto)
-        {
-
-
-            try
-            {
-                using (var connection = new SqlConnection(cadenaSQL))
-                {
-                    connection.Open();
-                    using (var cmd = new SqlCommand("sp_guardar_Credito", connection))
-                    {
-                        cmd.Parameters.AddWithValue("plazo", objeto.Plazo);
-                        cmd.Parameters.AddWithValue("montoTotal", objeto.MontoTotal);
-                        cmd.Parameters.AddWithValue("estado", objeto.Estado);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-
-                return Ok(new { mensaje = "OK" });
-
-            }
-
-            catch (Exception error)
-            {
-                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
-            }
-        }
+        
+       
+        
     }
 }

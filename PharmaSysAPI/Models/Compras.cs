@@ -7,5 +7,6 @@
        public DateTime fechaCompra { get; set; }
 
         public decimal totalCompra {  get; set; }   
+        public string Estado { get; set; }
     }
 }

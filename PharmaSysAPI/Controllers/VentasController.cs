@@ -7,19 +7,26 @@ using System.Collections.Generic;
 using System.Collections;
 using Azure;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
+using AspNetCore.Reporting;
+using PharmaSysAPI.Servicios;
 
 namespace PharmaSysAPI.Controllers
 {
+
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
     public class VentasController : ControllerBase
     {
+        private readonly ServiDB _serviDB;
         private readonly string cadenaSQL;
+      
 
-        public VentasController(IConfiguration config)
+        public VentasController(IConfiguration config, ServiDB serviDB)
         {
             cadenaSQL = config.GetConnectionString("CadenaSQL");
+            _serviDB = serviDB;
         }
 
         [HttpGet]
@@ -41,25 +48,25 @@ namespace PharmaSysAPI.Controllers
                         {
                             while (reader.Read())
                             {
-                             ventas.Add(new Ventas()
+                                ventas.Add(new Ventas()
                                 {
-                           IdVenta = reader.GetInt32("IdVenta"),
-                                 tipoFactura = reader.GetString("tipoFactura"),
-                                 fechaVenta = reader.GetDateTime("fechaVenta"),
-                                 idCliente = reader.GetInt32("idCliente"),
-                                 idEmpleado = reader.GetInt32("idEmpleado"),
-                                 totalVenta = reader.GetDecimal("totalVenta"),
-                                 tipoPago = reader.GetString("tipoPago"),
-                                 iva = reader.GetDecimal("iva"),
-                                 estado = reader.GetString("estado")
-                             });
+                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    tipoFactura = reader.GetString("tipoFactura"),
+                                    fechaVenta = reader.GetDateTime("fechaVenta"),
+                                    idCliente = reader.GetInt32("idCliente"),
+                                    idEmpleado = reader.GetInt32("idEmpleado"),
+                                    totalVenta = reader.GetDecimal("totalVenta"),
+                                    tipoPago = reader.GetString("tipoPago"),
+                                    iva = reader.GetDecimal("iva"),
+                                    estado = reader.GetString("estado")
+                                });
                             }
 
 
 
                         }
                     }
-                    return Ok(new { mensaje = "OK", response = ventas});
+                    return Ok(new { mensaje = "OK", response = ventas });
                 }
 
 
@@ -75,7 +82,7 @@ namespace PharmaSysAPI.Controllers
         public IActionResult Obtener(int IdVenta)
         {
             List<Ventas> ventas = new List<Ventas>();
-       Ventas venta = new Ventas();
+            Ventas venta = new Ventas();
 
             try
             {
@@ -90,26 +97,26 @@ namespace PharmaSysAPI.Controllers
                         {
                             while (reader.Read())
                             {
-                             ventas .Add(new Ventas()
+                                ventas.Add(new Ventas()
                                 {
 
-                                 IdVenta = reader.GetInt32("IdVenta"),
-                                 tipoFactura = reader.GetString("tipoFactura"),
-                                 fechaVenta = reader.GetDateTime("fechaVenta"),
-                                 idCliente = reader.GetInt32("idCliente"),
-                                 idEmpleado = reader.GetInt32("idEmpleado"),
-                                 totalVenta = reader.GetDecimal("totalVenta"),
-                                 tipoPago = reader.GetString("tipoPago"),
-                                 iva = reader.GetDecimal("iva"),
-                                 estado = reader.GetString("estado")
+                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    tipoFactura = reader.GetString("tipoFactura"),
+                                    fechaVenta = reader.GetDateTime("fechaVenta"),
+                                    idCliente = reader.GetInt32("idCliente"),
+                                    idEmpleado = reader.GetInt32("idEmpleado"),
+                                    totalVenta = reader.GetDecimal("totalVenta"),
+                                    tipoPago = reader.GetString("tipoPago"),
+                                    iva = reader.GetDecimal("iva"),
+                                    estado = reader.GetString("estado")
 
 
-                             });
+                                });
                             }
                         }
                     }
                 }
-                venta =ventas.Where(item => item.IdVenta == IdVenta).FirstOrDefault();
+                venta = ventas.Where(item => item.IdVenta == IdVenta).FirstOrDefault();
                 return Ok(new { mensaje = "OK", response = venta });
             }
 
@@ -118,20 +125,21 @@ namespace PharmaSysAPI.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
             }
         }
+
         [HttpPost]
         [Route("Guardar")]
-
         public IActionResult Guardar([FromBody] Ventas objeto)
         {
-
-
             try
             {
+                int idVentaGenerada;
+
                 using (var connection = new SqlConnection(cadenaSQL))
                 {
                     connection.Open();
                     using (var cmd = new SqlCommand("sp_guardar_Venta", connection))
                     {
+                        cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Parameters.AddWithValue("tipoFactura", objeto.tipoFactura);
                         cmd.Parameters.AddWithValue("fechaVenta", objeto.fechaVenta);
                         cmd.Parameters.AddWithValue("idCliente", objeto.idCliente);
@@ -140,96 +148,67 @@ namespace PharmaSysAPI.Controllers
                         cmd.Parameters.AddWithValue("tipoPago", objeto.tipoPago);
                         cmd.Parameters.AddWithValue("iva", objeto.iva);
                         cmd.Parameters.AddWithValue("estado", objeto.estado);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.ExecuteNonQuery();
+
+
+                        cmd.Parameters.AddWithValue("plazo", objeto.Plazo == 0 ? (object)DBNull.Value : objeto.Plazo);
+
+                        idVentaGenerada = Convert.ToInt32(cmd.ExecuteScalar());
                     }
                 }
 
-                return Ok(new { mensaje = "OK" });
-
+                return Ok(new { mensaje = "OK", idVenta = idVentaGenerada });
             }
-
             catch (Exception error)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
             }
         }
-        //[HttpPut]
-        //[Route("Editar")]
 
-        //public IActionResult Editar([FromBody] Ventas objeto)
-        //{
+        [HttpGet]
+        [Route("ObtenerUltimoIdVenta")]
+        public IActionResult ObtenerUltimoIdVenta()
+        {
+            int ultimoIdVenta;
 
+            string query = "SELECT TOP 1 IdVenta FROM Ventas ORDER BY IdVenta DESC;";
 
-        //    try
-        //    {
-        //        using (var connection = new SqlConnection(cadenaSQL))
-        //        {
-        //            connection.Open();
-        //            using (var cmd = new SqlCommand("sp_editar_Marca", connection))
-        //            {
-        //                cmd.Parameters.AddWithValue("IdVenta", objeto.IdVenta == 0 ? DBNull.Value : objeto.IdVenta);
-        //                cmd.Parameters.AddWithValue("tipoFactura", objeto.tipoFactura is null ? DBNull.Value : objeto.tipoFactura);
-        //                cmd.Parameters.AddWithValue("fechaVenta", objeto.fechaVenta == default ? DBNull.Value : objeto.fechaVenta);
-        //                cmd.Parameters.AddWithValue("idCliente", objeto.idCliente == 0 ? DBNull.Value : objeto.IdVenta);
-        //                cmd.Parameters.AddWithValue("idEmpleado", objeto.idEmpleado == 0 ? DBNull.Value : objeto.IdVenta);
-        //                cmd.Parameters.AddWithValue("totalVenta", objeto.totalVenta == 0 ? DBNull.Value : objeto.IdVenta);
-        //                cmd.Parameters.AddWithValue("tipoPago", objeto.tipoPago is null ? DBNull.Value : objeto.tipoFactura);
-        //                cmd.Parameters.AddWithValue("estado", objeto.estado is null ? DBNull.Value : objeto.estado);
-        //                cmd.CommandType = CommandType.StoredProcedure;
-                       
+            try
+            {
+                using (var connection = new SqlConnection(cadenaSQL))
+                {
+                    connection.Open();
+                    using (var cmd = new SqlCommand(query, connection))
+                    {
+                        ultimoIdVenta = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+                }
 
+                return Ok(new { idVenta = ultimoIdVenta });
+            }
+            catch (Exception error)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
+            }
+        }
+        [HttpPost("Facturas/Imprimir")]
+       
+        public IActionResult GenerarFacturaYEnviarAImpresion(int IdVenta)
+        {
+            var dt = _serviDB.ObtenerVentaPorId(IdVenta);
 
-        //                cmd.CommandType = CommandType.StoredProcedure;
-        //                cmd.ExecuteNonQuery();
+            string path = Path.Combine(Directory.GetCurrentDirectory(), "Reportes", "RpVentaxId.rdlc");
 
+            LocalReport reporte = new LocalReport(path);
+            reporte.AddDataSource("dsDetallesVenta", dt);
 
+            var parametros = new Dictionary<string, string>
+            {
+                { "IdVenta", IdVenta.ToString() }
+            };
 
-        //            }
-        //        }
+            var result = reporte.Execute(RenderType.Pdf, parameters: parametros);
 
-        //        return StatusCode(StatusCodes.Status200OK, new { mensaje = "Editado" });
-
-        //    }
-
-        //    catch (Exception error)
-        //    {
-        //        return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
-        //    }
-        //}
-        //[HttpDelete]
-        //[Route("Eliminar/{idVenta:int}")]
-
-        //public IActionResult Eliminar(int idCargo)
-        //{
-
-
-        //    try
-        //    {
-        //        using (var connection = new SqlConnection(cadenaSQL))
-        //        {
-        //            connection.Open();
-        //            using (var cmd = new SqlCommand("sp_eliminar_Cargo", connection))
-        //            {
-        //                cmd.Parameters.AddWithValue("idCargo", idCargo);
-
-
-        //                cmd.CommandType = CommandType.StoredProcedure;
-        //                cmd.ExecuteNonQuery();
-
-
-
-        //            }
-        //        }
-
-        //        return StatusCode(StatusCodes.Status200OK, new { mensaje = "Eliminado" });
-
-        //    }
-
-        //    catch (Exception error)
-        //    {
-        //        return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
-        //    }
-        //}
+            return File(result.MainStream, "application/pdf", $"ReporteVenta_{IdVenta}.pdf");
+        }
     }
 }

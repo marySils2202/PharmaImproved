@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Venta por Cliente</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .datos {
+            background-color: #e3f2fd;
+            padding: 20px;
+        }
+
+        .report-container {
+            padding: 20px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="datos">
+                <h5>Reporte de Venta Por Cliente</h5>
+                <div class="d-flex mb-3 col-4">
+                    <input type="text" id="nombre" class="form-control me-2" placeholder="Ingrese el nombre del cliente">
+                    <button class="btn btn-primary" onclick="loadReportById()">Generar</button>
+                </div>
+            </div>
+
+
+            <div class="col-12 report-container">
+
+
+                <div class="border rounded p-3">
+                    <iframe id="reportFrame" width="100%" height="600px" style="border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--<div class="footer">
+        <button class="btn btn-dark" onclick="downloadReport()">
+            <span>&#128190;</span> Descargar PDF
+        </button>
+    </div>-->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function loadReportById() {
+            const nombre = document.getElementById('nombre').value;
+            if (!nombre) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Faltan datos',
+                    text: 'Por favor, ingrese el nombre del cliente para generar el reporte.',
+                })
+                return;
+            }
+            const url = `http://localhost:5121/api/Reportes/Ventas/PorCliente/${nombre}`;
+            document.getElementById('reportFrame').src = url;
+            window.currentReportUrl = url;
+        }
+
+        function downloadReport() {
+            if (window.currentReportUrl) {
+                window.open(window.currentReportUrl, '_blank');
+            } else {
+                alert("Por favor genere un reporte primero.");
+            }
+        }
+    </script>
+
+</body>
+</html>

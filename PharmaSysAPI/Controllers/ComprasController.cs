@@ -7,9 +7,12 @@ using System.Collections.Generic;
 using System.Collections;
 using Azure;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
+using System.Reflection.PortableExecutable;
 namespace PharmaSysAPI.Controllers
 {
-  [EnableCors("ReglasCors")]
+ 
+    [EnableCors("ReglasCors")]
      [Route("api/[controller]")]
     [ApiController]
     public class ComprasController : ControllerBase
@@ -46,9 +49,51 @@ namespace PharmaSysAPI.Controllers
                                     idProveedor = reader.GetInt32("IdProveedor"),
                                     fechaCompra = reader.GetDateTime("FechaCompra"),
                                     totalCompra = reader.GetDecimal("TotalCompra"),
+                                    Estado = reader.GetString("Estado")
+
+                                });
+                            }
 
 
 
+                        }
+                    }
+                    return Ok(new { mensaje = "OK", response = compras });
+                }
+
+
+            }
+            catch (Exception error)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
+            }
+        }
+        [HttpGet]
+        [Route("ListaComprasPendientes")]
+        public IActionResult ListaComprasPendientes()
+        {
+            List<Compras> compras = new List<Compras>();
+
+            try
+            {
+                using (var connection = new SqlConnection(cadenaSQL))
+                {
+                    connection.Open();
+                    using (var cmd = new SqlCommand("sp_lista_ComprasPendientes", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                compras.Add(new Compras()
+                                {
+                                    IdCompra = reader.GetInt32("IdCompra"),
+                                    idProveedor = reader.GetInt32("IdProveedor"),
+                                    fechaCompra = reader.GetDateTime("FechaCompra"),
+                                    totalCompra = reader.GetDecimal("TotalCompra")
+                                    
 
                                 });
                             }
@@ -95,6 +140,7 @@ namespace PharmaSysAPI.Controllers
                                     idProveedor = reader.GetInt32("IdProveedor"),
                                     fechaCompra = reader.GetDateTime("fechaCompra"),
                                     totalCompra = reader.GetDecimal("totalCompra"),
+                                    Estado = reader.GetString("Estado")
 
 
                                 });
@@ -104,6 +150,40 @@ namespace PharmaSysAPI.Controllers
                 }
                 compra = compras.Where(item => item.IdCompra == IdCompra).FirstOrDefault();
                 return Ok(new { mensaje = "OK", response = compra });
+            }
+
+            catch (Exception error)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
+            }
+        }
+        [HttpPut]
+        [Route("Editar")]
+
+        public IActionResult Editar([FromBody] Compras objeto)
+        {
+
+
+            try
+            {
+                using (var connection = new SqlConnection(cadenaSQL))
+                {
+                    connection.Open();
+                    using (var cmd = new SqlCommand("sp_actualizarEstadoCompra", connection))
+                    {
+
+                        cmd.Parameters.AddWithValue("idCompra", objeto.IdCompra == 0 ? DBNull.Value : objeto.IdCompra);
+                        cmd.Parameters.AddWithValue("estado", objeto.Estado is null ? DBNull.Value : objeto.Estado);
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.ExecuteNonQuery();
+
+
+
+                    }
+                }
+
+                return StatusCode(StatusCodes.Status200OK, new { mensaje = "Editado" });
+
             }
 
             catch (Exception error)
@@ -155,7 +235,9 @@ namespace PharmaSysAPI.Controllers
                         cmd.Parameters.AddWithValue("IdProveedor", objeto.idProveedor);
                         cmd.Parameters.AddWithValue("FechaCompra", objeto.fechaCompra);
                         cmd.Parameters.AddWithValue("TotalCompra", objeto.totalCompra);
-                     
+                        cmd.Parameters.AddWithValue("Estado", objeto.Estado);
+
+
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.ExecuteNonQuery();
                         idCompraGenerada = Convert.ToInt32(cmd.ExecuteScalar());

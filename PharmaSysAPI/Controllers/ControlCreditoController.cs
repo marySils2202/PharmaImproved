@@ -6,10 +6,12 @@ using PharmaSysAPI.Models;
 using System.Collections.Generic;
 using System.Collections;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace PharmaSysAPI.Controllers
 {
+  
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
@@ -26,7 +28,7 @@ namespace PharmaSysAPI.Controllers
         [Route("Lista")]
         public IActionResult Lista()
         {
-            List<ControlCredito> Controlescredito = new List<ControlCredito>();
+            List<ControlCrédito> Controlescredito = new List<ControlCrédito>();
 
             try
             {
@@ -41,16 +43,16 @@ namespace PharmaSysAPI.Controllers
                         {
                             while (reader.Read())
                             {
-                                Controlescredito.Add(new ControlCredito()
+                                Controlescredito.Add(new ControlCrédito()
                                 {
                                     IdControlCrédito = reader.GetInt32("IdControlCrédito"),
-                                    IdVenta = reader.GetInt32("IdVenta"),
                                     MontoAbono = reader.GetDecimal("MontoAbono"),
                                     NumeroAbono = reader.GetInt32("NumeroAbono"),
-                                    IdCrédito = reader.GetInt32("IdCrédito")
+                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    Estado = reader.GetString("Estado")
+                                  
                                 });
                             }
-
 
 
                         }
@@ -70,8 +72,8 @@ namespace PharmaSysAPI.Controllers
 
         public IActionResult Obtener(int IdControlCredito)
         {
-            List<ControlCredito> Controles = new List<ControlCredito>();
-            ControlCredito control = new ControlCredito();
+            List<ControlCrédito> Controles = new List<ControlCrédito>();
+            ControlCrédito control = new ControlCrédito();
 
             try
             {
@@ -86,13 +88,14 @@ namespace PharmaSysAPI.Controllers
                         {
                             while (reader.Read())
                             {
-                                Controles.Add(new ControlCredito()
+                                Controles.Add(new ControlCrédito()
                                 {
-                                    IdControlCrédito = reader.GetInt32("IdControlCrédito"),
-                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    IdControlCrédito = reader.GetInt32("IdControlCrédito"),  
                                     MontoAbono = reader.GetDecimal("MontoAbono"),
                                     NumeroAbono = reader.GetInt32("NumeroAbono"),
-                                    IdCrédito = reader.GetInt32("IdCrédito")
+                                    IdVenta = reader.GetInt32("IdVenta"),
+                                    Estado = reader.GetString("Estado")
+                                    
 
                                 });
                             }
@@ -108,11 +111,51 @@ namespace PharmaSysAPI.Controllers
                 return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
             }
         }
+        [HttpPut]
+        [Route("ActualizarAbono")]
+        public IActionResult ActualizarAbono([FromBody] ControlCrédito abono)
+        {
+            if (abono == null || abono.IdControlCrédito == 0)
+            {
+                return BadRequest("El abono no puede ser nulo y debe tener un IdControlCrédito válido.");
+            }
+
+            try
+            {
+                ActualizarDatosAbono(abono);
+
+                return Ok("Abono actualizado y estado cambiado.");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {ex.Message}", response = (object)null });
+            }
+        }
+
+        private void ActualizarDatosAbono(ControlCrédito abono)
+        {
+            using (var connection = new SqlConnection(cadenaSQL))
+            {
+                connection.Open();
+                using (var cmd = new SqlCommand("sp_actualizar_FechaAbonoYEstado", connection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    
+                    cmd.Parameters.AddWithValue("IdControlCredito", abono.IdControlCrédito);
+                    cmd.Parameters.AddWithValue("MontoAbono", abono.MontoAbono);
+                    cmd.Parameters.AddWithValue("FechaAbono", abono.FechaAbono);
+                    cmd.Parameters.AddWithValue("Estado", abono.Estado ?? "Pagado"); 
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
 
         [HttpPost]
         [Route("Guardar")]
 
-        public IActionResult Guardar([FromBody] ControlCredito objeto)
+        public IActionResult Guardar([FromBody] ControlCrédito objeto)
         {
 
 
@@ -123,11 +166,13 @@ namespace PharmaSysAPI.Controllers
                     connection.Open();
                     using (var cmd = new SqlCommand("sp_guardar_ControlCredito", connection))
                     {
-                        cmd.Parameters.AddWithValue("IdVenta", objeto.IdVenta);
+             
                         cmd.Parameters.AddWithValue("MontoAbono", objeto.MontoAbono);
                         cmd.Parameters.AddWithValue("FechaAbono", objeto.FechaAbono);
                         cmd.Parameters.AddWithValue("NumeroAbono", objeto.NumeroAbono);
-                        cmd.Parameters.AddWithValue("idCredito", objeto.IdCrédito);
+                        cmd.Parameters.AddWithValue("idVenta", objeto.IdVenta);
+                        cmd.Parameters.AddWithValue("Estado", objeto.Estado);
+                       
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.ExecuteNonQuery();
                     }

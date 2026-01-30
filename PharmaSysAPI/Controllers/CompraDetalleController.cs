@@ -7,9 +7,14 @@ using System.Collections.Generic;
 using System.Collections;
 using Azure;
 using Microsoft.AspNetCore.Cors;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
+using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PharmaSysAPI.Controllers
 {
+  
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
@@ -118,38 +123,62 @@ namespace PharmaSysAPI.Controllers
         }
         [HttpPost]
         [Route("Guardar")]
-
-        public IActionResult Guardar([FromBody] DetalleCompra objeto)
+        public IActionResult Guardar([FromBody] object requestBody)
         {
-
+            List<DetalleCompra> detalles;
 
             try
             {
+              
+                if (requestBody is JsonArrayAttribute)
+                {
+                    detalles = JsonConvert.DeserializeObject<List<DetalleCompra>>(requestBody.ToString());
+                }
+                else
+                {
+                  
+                    var detalle = JsonConvert.DeserializeObject<DetalleCompra>(requestBody.ToString());
+                    detalles = new List<DetalleCompra> { detalle };
+                }
+
+              
+                if (detalles == null || detalles.Count == 0)
+                {
+                    return BadRequest(new { mensaje = "La lista de detalles de compra no puede estar vacía." });
+                }
+
                 using (var connection = new SqlConnection(cadenaSQL))
-                { 
+                {
                     connection.Open();
-                    using (var cmd = new SqlCommand("sp_DetalleCompra_guardar", connection))
+                    foreach (var objeto in detalles)
                     {
-                        cmd.Parameters.AddWithValue("IdCompra", objeto.idCompra);
-                        cmd.Parameters.AddWithValue("IdProducto", objeto.idProducto);
-                        cmd.Parameters.AddWithValue("CantidadCompra", objeto.CantidadCompra);
-                        cmd.Parameters.AddWithValue("PrecioCompra", objeto.PrecioCompra);
-                        cmd.Parameters.AddWithValue("SubtotalCompra", objeto.SubtotalCompra);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.ExecuteNonQuery();
+                        using (var cmd = new SqlCommand("sp_DetalleCompra_guardar", connection))
+                        {
+                            cmd.Parameters.AddWithValue("@IdCompra", objeto.idCompra);
+                            cmd.Parameters.AddWithValue("@IdProducto", objeto.idProducto);
+                            cmd.Parameters.AddWithValue("@CantidadCompra", objeto.CantidadCompra);
+                            cmd.Parameters.AddWithValue("@PrecioCompra", objeto.PrecioCompra);
+                            cmd.Parameters.AddWithValue("@SubtotalCompra", objeto.SubtotalCompra);
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.ExecuteNonQuery();
+                        }
                     }
                 }
 
-                return Ok(new { mensaje = "OK" });
-
+                return Ok(new { mensaje = "Detalles guardados exitosamente." });
             }
-
+            catch (JsonSerializationException jsonEx)
+            {
+                return BadRequest(new { mensaje = "Error al deserializar los datos.", error = jsonEx.Message });
+            }
+            catch (SqlException sqlEx)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = "Error en la base de datos.", error = sqlEx.Message });
+            }
             catch (Exception error)
             {
-                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error inesperado: {error.Message}" });
             }
         }
     }
-
 }
-

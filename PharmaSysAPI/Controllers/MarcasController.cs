@@ -6,8 +6,10 @@ using PharmaSysAPI.Models;
 using System.Collections.Generic;
 using System.Collections;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
 namespace PharmaSysAPI.Controllers
 {
+    
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
@@ -110,8 +112,6 @@ namespace PharmaSysAPI.Controllers
 
         public IActionResult Guardar([FromBody] Marca objeto)
         {
-
-
             try
             {
                 using (var connection = new SqlConnection(cadenaSQL))
@@ -119,7 +119,8 @@ namespace PharmaSysAPI.Controllers
                     connection.Open();
                     using (var cmd = new SqlCommand("sp_guardar_Marca", connection))
                     {
-                        cmd.Parameters.AddWithValue("nombre", objeto.NombreMarca);
+                        cmd.Parameters.AddWithValue("nombreMarca", objeto.NombreMarca);
+                      
 
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.ExecuteNonQuery();
@@ -137,10 +138,12 @@ namespace PharmaSysAPI.Controllers
         }
         [HttpPut]
         [Route("Editar")]
-
         public IActionResult Editar([FromBody] Marca objeto)
         {
-
+            if (objeto == null)
+            {
+                return BadRequest(new { mensaje = "El objeto no puede ser nulo." });
+            }
 
             try
             {
@@ -149,23 +152,26 @@ namespace PharmaSysAPI.Controllers
                     connection.Open();
                     using (var cmd = new SqlCommand("sp_editar_Marca", connection))
                     {
-                        cmd.Parameters.AddWithValue("idProducto", objeto.IdMarca == 0 ? DBNull.Value : objeto.IdMarca);
-                        cmd.Parameters.AddWithValue("nombre", objeto.NombreMarca is null ? DBNull.Value : objeto.NombreMarca);
-
-
-
                         cmd.CommandType = CommandType.StoredProcedure;
+
+                        if (objeto.IdMarca <= 0)
+                        {
+                            return BadRequest(new { mensaje = "ID de marca inválido." });
+                        }
+
+                        cmd.Parameters.AddWithValue("@idMarca", objeto.IdMarca);
+                        cmd.Parameters.AddWithValue("@nombreMarca", string.IsNullOrEmpty(objeto.NombreMarca) ? DBNull.Value : objeto.NombreMarca);
+
                         cmd.ExecuteNonQuery();
-
-
-
                     }
                 }
 
-                return StatusCode(StatusCodes.Status200OK, new { mensaje = "Editado" });
-
+                return Ok(new { mensaje = "Editado" });
             }
-
+            catch (SqlException sqlEx)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error de SQL: {sqlEx.Message}" });
+            }
             catch (Exception error)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
@@ -176,8 +182,6 @@ namespace PharmaSysAPI.Controllers
 
         public IActionResult Eliminar(int idMarca)
         {
-
-
             try
             {
                 using (var connection = new SqlConnection(cadenaSQL))
@@ -187,12 +191,8 @@ namespace PharmaSysAPI.Controllers
                     {
                         cmd.Parameters.AddWithValue("idMarca", idMarca);
 
-
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.ExecuteNonQuery();
-
-
-
                     }
                 }
 

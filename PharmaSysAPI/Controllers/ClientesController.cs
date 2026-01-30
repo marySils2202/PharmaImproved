@@ -6,9 +6,11 @@ using PharmaSysAPI.Models;
 using System.Collections.Generic;
 using System.Collections;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
 
 namespace PharmaSysAPI.Controllers
 {
+  
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
@@ -51,15 +53,59 @@ namespace PharmaSysAPI.Controllers
                                     TipoCliente = reader.GetString("TipoCliente")
                                 });
                             }
-                                   
-                                 
-                                                              
-                            }
+
+
+
                         }
+                    }
                     return Ok(new { mensaje = "OK", response = clientes });
                 }
-               
-               
+
+
+            }
+            catch (Exception error)
+            {
+                return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
+            }
+        }
+        [HttpGet]
+        [Route("ListaFijos")]
+        public IActionResult ListaClientesFijos()
+        {
+            List<Cliente> clientes = new List<Cliente>();
+
+            try
+            {
+                using (var connection = new SqlConnection(cadenaSQL))
+                {
+                    connection.Open();
+                    using (var cmd = new SqlCommand("sp_lista_ClientesFijos", connection))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                clientes.Add(new Cliente()
+                                {
+                                    IdCliente = reader.GetInt32(reader.GetOrdinal("IdCliente")),
+                                    NombreCliente = reader.GetString("NombreCliente"),
+                                    CedulaCliente = reader.GetString("CédulaCliente"),
+                                    TelefonoCliente = reader.GetInt32("TeléfonoCliente"),
+                                    DireccionCliente = reader.GetString("DirecciónCliente"),
+                                    TipoCliente = reader.GetString("TipoCliente")
+                                });
+                            }
+
+
+
+                        }
+                    }
+                    return Ok(new { mensaje = "OK", response = clientes });
+                }
+
+
             }
             catch (Exception error)
             {
@@ -116,24 +162,23 @@ namespace PharmaSysAPI.Controllers
         [Route("Obtener/{nombreCliente}")]
         public IActionResult Obtener(string nombreCliente)
         {
-            List<Cliente> Clientes = new List<Cliente>();  
+            List<Cliente> Clientes = new List<Cliente>();
 
             try
             {
-                // Establecer conexión a la base de datos
                 using (var connection = new SqlConnection(cadenaSQL))
                 {
                     connection.Open();
-                    // Usar el procedimiento almacenado sp_lista_Clientes
-                    using (var cmd = new SqlCommand("sp_buscar_Clientes", connection))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
 
-                        // Pasar el parámetro nombreCliente al procedimiento almacenado
+                    string query = "SELECT IdCliente, NombreCliente, CédulaCliente, TeléfonoCliente, DirecciónCliente, TipoCliente " +
+                                   "FROM Clientes WHERE NombreCliente LIKE '%' + @nombreCliente + '%' AND Eliminado = 0";
+
+                    using (var cmd = new SqlCommand(query, connection))
+                    {
                         cmd.Parameters.AddWithValue("@nombreCliente", nombreCliente);
+
                         using (var reader = cmd.ExecuteReader())
                         {
-                            // Leer los resultados del procedimiento almacenado
                             while (reader.Read())
                             {
                                 Clientes.Add(new Cliente()
@@ -150,7 +195,6 @@ namespace PharmaSysAPI.Controllers
                     }
                 }
 
-                // Verificar si se encontraron clientes
                 if (Clientes.Count > 0)
                 {
                     return Ok(new { mensaje = "OK", response = Clientes });
@@ -162,11 +206,9 @@ namespace PharmaSysAPI.Controllers
             }
             catch (Exception error)
             {
-                // Manejo de errores
                 return StatusCode(StatusCodes.Status500InternalServerError, new { mensaje = $"Error: {error.Message}", response = (object)null });
             }
         }
-
 
 
 
@@ -180,7 +222,6 @@ namespace PharmaSysAPI.Controllers
                 {
                     return BadRequest(new { mensaje = "Los datos del cliente no fueron proporcionados." });
                 }
-
 
                 if (string.IsNullOrEmpty(objeto.NombreCliente))
                 {
@@ -248,15 +289,15 @@ namespace PharmaSysAPI.Controllers
                 using (var connection = new SqlConnection(cadenaSQL))
                 {
                     connection.Open();
-                    using (var cmd = new SqlCommand("sp_editar_producto", connection))
+                    using (var cmd = new SqlCommand("sp_editar_Clientes", connection))
                     {
-                        cmd.Parameters.AddWithValue("idProducto", objeto.IdCliente == 0 ? DBNull.Value : objeto.IdCliente);
+                        cmd.Parameters.AddWithValue("idCliente", objeto.IdCliente == 0 ? DBNull.Value : objeto.IdCliente);
                         cmd.Parameters.AddWithValue("nombre", objeto.NombreCliente is null ? DBNull.Value : objeto.NombreCliente);
                         cmd.Parameters.AddWithValue("cedula", objeto.CedulaCliente is null ? DBNull.Value : objeto.CedulaCliente);
                         cmd.Parameters.AddWithValue("telefono", objeto.TelefonoCliente == 0 ? DBNull.Value : objeto.TelefonoCliente);
                         cmd.Parameters.AddWithValue("direccion", objeto.DireccionCliente is null ? DBNull.Value : objeto.DireccionCliente);
                         cmd.Parameters.AddWithValue("tipoCliente", objeto.TipoCliente is null ? DBNull.Value : objeto.TipoCliente);
-                      
+
 
 
                         cmd.CommandType = CommandType.StoredProcedure;
@@ -312,4 +353,3 @@ namespace PharmaSysAPI.Controllers
         }
     }
 }
- 

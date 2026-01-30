@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Clientes</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .datos {
+            background-color: #e3f2fd;
+            padding: 20px;
+        }
+
+        .report-container {
+            padding: 20px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="datos">
+                <h5>Reporte de Clientes</h5>
+                <div class="d-flex mb-3 col-4">
+                    <button class="btn btn-primary" onclick="loadReportById()">Generar Reporte</button>
+                </div>
+            </div>
+
+
+            <div class="col-12 report-container">
+                <div class="border rounded p-3">
+                    <iframe id="reportFrame" width="100%" height="600px" style="border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--<div class="footer">
+        <button class="btn btn-dark" onclick="downloadReport()">
+            <span>&#128190;</span> Descargar PDF
+        </button>
+    </div>-->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function loadReportById() {
+            const url = `http://localhost:5121/api/Reportes/Clientes`;
+            document.getElementById('reportFrame').src = url;
+            window.currentReportUrl = url;
+        }
+
+        function downloadReport() {
+            if (window.currentReportUrl) {
+                window.open(window.currentReportUrl, '_blank');
+            } else {
+                alert("Por favor genere un reporte primero.");
+            }
+        }
+    </script>
+
+</body>
+</html>

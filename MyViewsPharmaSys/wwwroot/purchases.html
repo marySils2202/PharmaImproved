@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Compras</title>
+    <link rel="stylesheet" href="css/sideBar.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/90748f9190.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="css/ComprasStyles.css">
+    <link rel="stylesheet" href="css/sideBar.css">
+   <style>
+       #Modal {
+           margin-left: -8px;
+       }
+       .button-container {
+           display: flex; 
+         
+           
+       }
+
+       .btn {
+           display: flex;
+           align-items: center; 
+           justify-content: center; 
+           padding: 0; 
+           width: 30px; 
+           height: 30px; 
+           border-radius: 50%;
+       }
+
+           .btn i {
+               margin: 0;
+               font-size: 16px;
+           }
+
+       .btn-warning {
+           background-color: #ffc107;
+           color: white;
+           border: none;
+       }
+
+       .btn-danger {
+           background-color: #dc3545;
+           color: white;
+           border: none;
+       }
+       #btnAgregar {
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           background-color: #003366; 
+           color: white; 
+           border: none;
+           border-radius: 5px; 
+           padding: 8px 12px;
+
+           font-size: 14px;
+           cursor: pointer; 
+           transition: background-color 0.3s ease; 
+       }
+
+           #btnAgregar i {
+               margin-right: 8px; 
+           }
+
+           #btnAgregar:hover {
+               background-color: #002244; 
+           }
+
+       .col-md-4 {
+           display: flex;
+           justify-content: center; 
+           align-items: center; 
+       }
+       #btnAyuda {
+           position: fixed;
+           bottom: 20px;
+           right: 20px;
+           background-color: #003366;
+           color: white;
+           border: none;
+           width: 50px;
+           height: 50px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           font-size: 24px;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+           cursor: pointer;
+           transition: background-color 0.3s ease;
+       }
+
+           #btnAyuda:hover {
+               background-color: #002244;
+           }
+
+
+       .modal-header {
+           background-color: #003366;
+           color: white;
+       }
+
+           .modal-header .btn-close {
+               color: white !important;
+           }
+
+       .modal-body img {
+           max-width: 100%;
+           height: auto;
+           background-image: url("lib/Resources/ventasAyuda.jpg");
+           background-size: cover;
+           background-position: center;
+           background-repeat: no-repeat;
+           display: flex;
+           justify-self: center;
+           background-position-x: center;
+           background-position-y: center;
+       }
+
+       .modal-dialog {
+           max-width: 50%;
+       }
+
+       .modal-content {
+           height: 70vh;
+           justify-content: center;
+           justify-items: center;
+           width: 100%;
+       }
+
+       .modal-body {
+           width: 100%;
+       }
+   </style>
+</head>
+<body id="formularioCompra" class="page-transition">
+    <div id="menu-container"></div>
+    <div class="container mt-1">
+        <nav class="navbar nav">
+            <div class="container-fluid">
+                <h2>Bienvenido al Módulo de Realizar Pedidos</h2>
+            </div>
+        </nav>
+
+        <div class="row mb-3">
+            <div class="col-md-6 col-sm-12">
+                <div class="custom-card first-div">
+                    <div class="datos text-center">
+                        <h5 class="heading">Datos Iniciales</h5>
+                    </div>
+                    <div class="custom-card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="numeroVenta" class="form-label">Nº Compra</label>
+                                <input type="text" id="numeroVenta" class="form-control" placeholder="N° Compra">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fecha" class="form-label">Fecha</label>
+                                <input type="date" id="fecha" class="form-control" value="2024-08-09">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="inputproveedor" class="form-label">Proveedor</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="inputproveedor" placeholder="Buscar Proveedor">
+                                    <button class="btn-primary" id="btnProveedor">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="text" id="telefono" class="form-control" placeholder="Teléfono">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="custom-card">
+                    <div class="datos text-center">
+                        <h5 class="heading">Datos Del Producto</h5>
+                    </div>
+                    <div class="custom-card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="producto" class="form-label">Buscar Producto</label>
+                                <div class="input-group">
+                                    <select id="producto" class="form-control" placeholder="Buscar Producto">
+                                        <option>Seleccione un producto</option>
+                                    </select>
+
+                                    <button class="btn-primary">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <label for="precio" class="form-label">Precio</label>
+                                <input type="text" id="precio" class="form-control" placeholder="C$0.00">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="cantidad" class="form-label">Cantidad</label>
+                                <input type="text" id="cantidad" class="form-control" placeholder="Cantidad">
+                            </div>
+                            <div class="col-md-8">
+                                <label for="descripcion" class="form-label">Descripción</label>
+                                <input type="text" id="descripcion" class="form-control" placeholder="Descripción del producto">
+                            </div>
+                            <div class="col-md-4">
+                                <button class="custom-button" id="btnAgregar">
+                                    <i class="fas fa-plus"></i> Agregar
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-9">
+                <div class="custom-card">
+                    <div class="datos text-center">
+                        <h5 class="heading">Detalle de Compra</h5>
+                    </div>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Cantidad</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductos">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="custom-card">
+                    <div class="datos text-center">
+                        <h5 class="heading">Total Compra</h5>
+                    </div>
+                    <div class="custom-card-body">
+                        <div class="form-group">
+                            <label for="subtotal">Subtotal</label>
+                            <input type="text" id="subtotal" class="form-control" value="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="iva">IVA</label>
+                            <input type="text" id="iva" class="form-control" value="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="total">Total</label>
+                            <input type="text" id="total" class="form-control" value="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="d-flex justify-content-between botones">
+
+            <div>
+                <button class="custom-button" id="btnGuardar" title="Guardar">
+                    <i class="fas fa-save"></i>
+                </button>
+                <button class="custom-button" id="btnCancelar" title="Cancelar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="modal fade" id="modalFormulario" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true" >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" >
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalFormularioLabel">Buscar Proveedor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container" id="Modal">
+                        <div class="row">
+                            <div class="col-md-12">
+
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="inputProveedor" placeholder="Buscar Proveedor">
+                                    <button class="btn-primary" id="btnbuscarproveedor">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+
+                                <table class="table table-striped" id="tablaProveedoresModal">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">ID</th>
+                                            <th scope="col">Nombre</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dataP">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                     
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <button class="btn" id="btnAyuda" data-bs-toggle="modal" data-bs-target="#modalAyuda">
+        <i class="fas fa-question-circle"></i>
+    </button>
+
+    <div class="modal fade " id="modalAyuda" tabindex="-1" aria-labelledby="modalAyudaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAyudaLabel">Ayuda</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="lib/Resources/ComprasAyuda.jpg" alt="Imagen de ayuda" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let url = 'http://localhost:5121/api/Proveedores/Lista';
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                console.log('Respuesta completa de la API:', data);
+                mostrarData(data);
+            })
+            .catch(error => console.log(error));
+
+
+        const mostrarData = (data) => {
+            const proveedores = data.response;
+
+            console.log('Datos procesados:', proveedores);
+
+            let body = '';
+            proveedores.forEach(proveedor => {
+
+                body += `<tr onclick="seleccionarProveedor('${proveedor.idProveedor}', '${proveedor.nombreProveedor}', '${proveedor.telefonoProveedor}')">
+                            <td>${proveedor.idProveedor}</td>
+                            <td>${proveedor.nombreProveedor}</td>
+                        </tr>`;
+            });
+
+            document.getElementById('dataP').innerHTML = body;
+        };
+
+
+
+        function seleccionarProveedor(idProveedor, nombre, telefonoProveedor) {
+            document.getElementById('inputproveedor').value = nombre;
+            document.getElementById('inputproveedor').setAttribute('data-id', idProveedor);
+            console.log('El ID es', idProveedor);
+            document.getElementById('telefono').value = telefonoProveedor;
+
+            var modal = bootstrap.Modal.getInstance(document.getElementById('modalFormulario'));
+            modal.hide();
+        }
+
+        document.getElementById('btnProveedor').addEventListener('click', function () {
+            var modal = new bootstrap.Modal(document.getElementById('modalFormulario'));
+            modal.show();
+        });
+        document.getElementById('btnAyuda').addEventListener('click', function () {
+            var modal = new bootstrap.Modal(document.getElementById('modalAyuda'));
+            modal.show();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/purchases.js"></script>
+    <script src="js/Menu.js"></script>
+
+</body>
+</html>

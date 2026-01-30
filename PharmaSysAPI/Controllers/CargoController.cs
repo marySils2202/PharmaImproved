@@ -6,10 +6,12 @@ using PharmaSysAPI.Models;
 using System.Collections.Generic;
 using System.Collections;
 using Microsoft.AspNetCore.Cors;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace PharmaSysAPI.Controllers
 {
+    
     [EnableCors("ReglasCors")]
     [Route("api/[controller]")]
     [ApiController]
